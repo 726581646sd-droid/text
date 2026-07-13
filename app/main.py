@@ -12,9 +12,6 @@ app = FastAPI()
 # @app.get("/school")
 # def schools(school=Depends(get_school)):
 #     return schoolfrom fastapi import FastAPI,Depends
-
-app = FastAPI()
-
 @app.get("/user")
 def users(user=Depends(get_user)):
     return user
