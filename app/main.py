@@ -1,19 +1,20 @@
-# from fastapi import FastAPI
+from fastapi import FastAPI,Depends
+from app.depend import get_school,get_user
 
-# app = FastAPI()
+app = FastAPI()
 # @app.get("/users/{user_id}")
 # def get_user(user_id: int):
 #     return{
 #         "user_id": user_id
 #     }
-from fastapi import FastAPI
+
+# 
+# @app.get("/school")
+# def schools(school=Depends(get_school)):
+#     return schoolfrom fastapi import FastAPI,Depends
 
 app = FastAPI()
-@app.get("/search")
-def search(keyword: str,
-           page: int = 1
-           ):
-    return{
-        "keyword": keyword,
-        "page": page
-    }
+
+@app.get("/user")
+def users(user=Depends(get_user)):
+    return user
